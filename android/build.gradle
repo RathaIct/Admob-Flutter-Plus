@@ -1,0 +1,49 @@
+group 'com.shatsy.admobflutter'
+version '1.0.0-beta.3'
+
+buildscript {
+    ext.kotlin_version = '1.6.10'
+    repositories {
+        google()
+        mavenCentral() // Replaced jcenter()
+    }
+
+    dependencies {
+        classpath 'com.android.tools.build:gradle:3.6.3'
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
+    }
+}
+
+rootProject.allprojects {
+    repositories {
+        google()
+        mavenCentral() // Replaced jcenter()
+    }
+}
+
+apply plugin: 'com.android.library'
+apply plugin: 'kotlin-android'
+
+android {
+    namespace 'com.shatsy.admobflutter'
+    compileSdkVersion 33
+    defaultConfig {
+        minSdkVersion 21 // Raised from 19 to 21 for Mobile Ads SDK v23
+        targetSdkVersion 33
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+}
+
+dependencies {
+    implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlin_version"
+    // Updated to version 23.6.0 (Using the modern direct play-services-ads library)
+    api 'com.google.android.gms:play-services-ads:23.6.0' 
+}
